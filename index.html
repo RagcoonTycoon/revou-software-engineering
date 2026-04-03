@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="storageBanner" hidden>
+    ⚠️ Local storage is unavailable. Data will not be saved this session.
+  </div>
+
+  <header>
+    <h1>Expense &amp; Budget Visualizer</h1>
+    <button id="darkToggle" type="button">🌙 Dark Mode</button>
+  </header>
+
+  <main>
+    <!-- Left column -->
+    <section class="col-left">
+      <!-- Balance card -->
+      <div class="balance-card">
+        <p class="balance-label">Total Balance</p>
+        <span id="totalBalance">Rp 0,00</span>
+        <div id="limitMeter">
+          <div id="limitMeterFill"></div>
+        </div>
+        <span id="limitWarning" hidden>⚠️ Daily limit reached!</span>
+      </div>
+
+      <!-- Add transaction form -->
+      <form id="txForm" novalidate>
+        <div class="field-group">
+          <label for="itemName">Item Name</label>
+          <input id="itemName" type="text" placeholder="e.g. Lunch" autocomplete="off" />
+          <span class="field-error" id="itemNameError"></span>
+        </div>
+        <div class="field-group">
+          <label for="amount">Amount (IDR)</label>
+          <input id="amount" type="number" min="0.01" step="any" placeholder="e.g. 25000" />
+          <span class="field-error" id="amountError"></span>
+        </div>
+        <div class="field-group">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">-- Select --</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+          </select>
+          <span class="field-error" id="categoryError"></span>
+        </div>
+        <button type="submit">+ Add Transaction</button>
+      </form>
+
+      <!-- Transaction list -->
+      <div id="txList">
+        <div class="list-header">
+          <h2>Transactions</h2>
+          <select id="filterSelect">
+            <option value="All">All</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+          </select>
+        </div>
+        <div id="txListItems"></div>
+      </div>
+    </section>
+
+    <!-- Right column -->
+    <section class="col-right">
+      <h2>Spending by Category</h2>
+      <canvas id="spendingChart"></canvas>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
